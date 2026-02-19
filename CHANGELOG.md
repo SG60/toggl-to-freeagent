@@ -9,7 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - ReleaseDate
 
+## [0.0.1] - 2026-02-19
+
 Initial release.
 
 <!-- next-url -->
-[Unreleased]: https://github.com/sg60/toggl-to-freeagent/compare/4e51a7c114b3735867d35662570c8ebeb2fd22f7...HEAD
+[Unreleased]: https://github.com/sg60/toggl-to-freeagent/compare/v0.0.1...HEAD
+[0.0.1]: https://github.com/sg60/toggl-to-freeagent/compare/4e51a7c114b3735867d35662570c8ebeb2fd22f7...v0.0.1
