@@ -1,0 +1,38 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - app.yaml
+
+commonLabels:
+  app.kubernetes.io/instance: toggl-to-freeagent
+  app.kubernetes.io/name: toggl-to-freeagent
+
+# Include these labels in the pod template, but don't include them in selectors,
+# as they are supposed to be immutable!
+labels:
+  - includeTemplates: true
+    pairs:
+      app.kubernetes.io/version: PLACEHOLDER_VERSION
+
+namespace: toggl-to-freeagent
+
+images:
+  - name: ghcr.io/sg60/toggl-to-freeagent
+    newTag: 0.0.1
+
+# Use replacements to copy the newTag to the label
+replacements:
+  - source: # The source of the version (the image tag)
+      kind: Deployment
+      fieldPath: spec.template.spec.containers.[name=toggl-to-freeagent].image # The container image field
+      options:
+        delimiter: ":" # Specify the delimiter to split the image string
+        index: 1 # Select the second part (the tag/version)
+    targets: # The destination for the version (the label)
+      # Targets the special placeholder value used in the labels block
+      - select:
+          # Use the label you just applied to select ALL resources
+          labelSelector: app.kubernetes.io/version=PLACEHOLDER_VERSION
+        fieldPaths:
+          - metadata.labels.[app.kubernetes.io/version] # The label itself
