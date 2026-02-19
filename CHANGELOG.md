@@ -11,8 +11,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Initial release.
 
-### Added
-- ?
-
 <!-- next-url -->
-[Unreleased]: https://github.com/sg60/toggl-to-freeagent/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/sg60/toggl-to-freeagent/compare/4e51a7c114b3735867d35662570c8ebeb2fd22f7...HEAD
